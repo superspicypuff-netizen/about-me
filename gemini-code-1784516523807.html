@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me</title>
+    <style>
+        /* =========================================
+           ADJUST YOUR BACKGROUND SETTINGS HERE
+           ========================================= */
+        :root {
+            --video-blur: 6px;                  
+            --video-darkness: rgba(0, 0, 0, 0.5); 
+        }
+
+        /* Base Reset & Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            /* Updated font to Helvetica Bold */
+            font-family: 'Helvetica', Arial, sans-serif;
+            font-weight: bold;
+            color: #ffffff;
+            overflow: hidden; 
+            background-color: #000;
+        }
+
+        /* STRICT YouTube Background Setup */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none; 
+        }
+
+        .video-background iframe {
+            position: absolute !important;
+            top: 50% !important;
+            left: 50% !important;
+            width: 100vw !important;
+            height: 56.25vw !important; 
+            min-height: 100vh !important;
+            min-width: 177.77vh !important; 
+            transform: translate(-50%, -50%) !important;
+            border: none !important;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: var(--video-darkness);
+            backdrop-filter: blur(var(--video-blur));
+            -webkit-backdrop-filter: blur(var(--video-blur)); 
+            z-index: -1;
+        }
+
+        /* Main Content Wrapper */
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(15px);
+            animation: fadeInElement 1s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.3s; } 
+        .delay-2 { animation-delay: 0.6s; } 
+        .delay-3 { animation-delay: 0.9s; } 
+        .delay-4 { animation-delay: 1.2s; } 
+
+        @keyframes fadeInElement {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header Section */
+        .header {
+            text-align: left;
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            font-style: italic; /* Italics applied to title */
+        }
+
+        .header p {
+            font-size: 0.9rem;
+            color: #d1d1d1;
+        }
+
+        /* Glassmorphism Panel Base */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Main Info Box */
+        .main-info {
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 20px;
+        }
+
+        .decor {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+        }
+
+        .info-list {
+            list-style: none;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .info-list li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .info-list li span.icon {
+            display: inline-block;
+            width: 25px;
+            font-size: 1.1rem;
+        }
+
+        /* Widgets Container */
+        .widgets {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .widget {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            border-radius: 40px;
+        }
+
+        /* Music Widget */
+        .music-widget {
+            justify-content: space-between;
+        }
+        
+        .music-details {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .song-title {
+            font-style: italic; /* Italics applied to music title */
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* Volume Slider Styling */
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .volume-control span {
+            font-size: 0.7rem;
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 80px;
+            background: transparent;
+        }
+
+        input[type=range]:focus {
+            outline: none;
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            height: 10px;
+            width: 10px;
+            border-radius: 50%;
+            background: #ffffff;
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -3px; 
+            box-shadow: 0 0 5px rgba(255,255,255,0.5);
+        }
+
+        .album-art {
+            width: 45px;
+            height: 45px;
+            background-color: #fff;
+            border-radius: 8px;
+            background-image: url('https://img.youtube.com/vi/TM5vohnqhi8/0.jpg'); 
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* View Counter */
+        .view-counter {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 0.85rem;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 8px 15px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Video Background container -->
+    <div class="video-background">
+        <iframe id="yt-player" src="https://www.youtube.com/embed/TM5vohnqhi8?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist=TM5vohnqhi8&controls=0&disablekb=1&playsinline=1" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    </div>
+    
+    <div class="overlay"></div>
+
+    <div class="container">
+        <div class="header fade-in delay-1">
+            <h1>about me ♡</h1>
+            <p>know the very basics of me :]</p>
+        </div>
+
+        <div class="glass-panel main-info fade-in delay-2">
+            <div class="decor">๑ ୨୧ ˚ ₊ ‧</div>
+            <ul class="info-list">
+                <li><span class="icon">♡</span> my name is [your name]</li>
+                <li><span class="icon">@</span> i love the color pink & computer science</li>
+                <li><span class="icon">♡</span> i collect hello kitty and my melody items</li>
+                <li><span class="icon">@</span> i love baking/cooking, haircare, bows, and aesthetics</li>
+                <li><span class="icon">♡</span> i model and code for fun</li>
+            </ul>
+        </div>
+
+        <div class="widgets fade-in delay-3">
+            <div class="glass-panel widget music-widget">
+                <div class="music-details">
+                    <div class="song-info">
+                        <span class="song-title">RATHER LIE (Slowed)</span>
+                        
+                        <div class="volume-control">
+                            <span>🔈</span>
+                            <input type="range" id="volume-slider" min="0" max="100" value="0">
+                        </div>
+                    </div>
+                </div>
+                <div class="album-art"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Counter -->
+    <div class="view-counter fade-in delay-4">
+        views: <span id="visit-count">0</span>
+    </div>
+
+    <!-- YouTube IFrame Player API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        // --- YOUTUBE PLAYER & VOLUME SCRIPT ---
+        let player;
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('yt-player', {
+                events: {
+                    'onReady': onPlayerReady
+                }
+            });
+        }
+
+        function onPlayerReady(event) {
+            event.target.playVideo();
+            
+            const volumeSlider = document.getElementById('volume-slider');
+            volumeSlider.addEventListener('input', function() {
+                const vol = parseInt(this.value);
+                if (vol > 0) {
+                    player.unMute(); 
+                } else {
+                    player.mute();   
+                }
+                player.setVolume(vol);
+            });
+        }
+
+        // --- LOCAL VIEW COUNTER SCRIPT ---
+        function updateCounter() {
+            let visits = localStorage.getItem('page_visits');
+            if (!visits) {
+                visits = 1;
+            } else {
+                visits = parseInt(visits) + 1;
+            }
+            localStorage.setItem('page_visits', visits);
+            document.getElementById('visit-count').textContent = visits;
+        }
+        
+        updateCounter();
+    </script>
+
+</body>
+</html>
